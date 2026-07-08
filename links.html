@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JMB Virtuals — Links</title>
+<meta name="description" content="Trained Virtual Assistants & Social Media Managers · US hours · From $2.50/hr">
+<style>
+  :root{ --o1:#ff8a4a; --o2:#e83d00; --or:#ff6b1a; --bg:#0b0f19; --card:#141a29; --line:rgba(255,255,255,.10); --t1:#eef2ff; --t2:#9fb0d6; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif; background:radial-gradient(120% 80% at 50% -10%, #1a2338 0%, #0b0f19 55%, #070a12 100%); color:var(--t1); min-height:100vh; display:flex; justify-content:center; padding:36px 18px 48px; }
+  .wrap{ width:100%; max-width:440px; text-align:center; }
+  .badge{ width:96px; height:96px; margin:0 auto 16px; border-radius:26px; background:linear-gradient(135deg,var(--o1),var(--o2)); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:30px; letter-spacing:1px; color:#fff; box-shadow:0 12px 34px rgba(255,107,26,.35); }
+  h1{ font-size:22px; font-weight:800; margin-bottom:4px; }
+  .tag{ font-size:13px; color:var(--t2); line-height:1.5; margin-bottom:6px; }
+  .chips{ display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin:10px 0 26px; }
+  .chip{ font-size:11px; font-weight:700; color:#ffd7bf; background:rgba(255,107,26,.14); border:1px solid rgba(255,107,26,.32); border-radius:20px; padding:4px 11px; }
+  .btn{ display:flex; align-items:center; gap:14px; width:100%; text-decoration:none; color:var(--t1);
+        background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin-bottom:13px;
+        font-size:15px; font-weight:700; transition:transform .12s ease, border-color .12s ease, background .12s ease; }
+  .btn:hover{ transform:translateY(-2px); border-color:rgba(255,107,26,.5); background:#171f31; }
+  .btn:active{ transform:translateY(0); }
+  .btn .ic{ width:40px; height:40px; flex:0 0 auto; border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:20px; background:rgba(255,107,26,.14); }
+  .btn .lbl{ flex:1; text-align:left; }
+  .btn .sub{ display:block; font-size:11.5px; font-weight:500; color:var(--t2); margin-top:2px; }
+  .btn.primary{ background:linear-gradient(135deg,var(--o1),var(--o2)); border-color:transparent; box-shadow:0 10px 28px rgba(255,107,26,.30); }
+  .btn.primary .ic{ background:rgba(255,255,255,.22); }
+  .btn.primary .sub{ color:rgba(255,255,255,.85); }
+  .foot{ margin-top:22px; font-size:11px; color:var(--t2); }
+  .foot a{ color:var(--or); text-decoration:none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">JMB</div>
+    <h1>JMB Virtuals</h1>
+    <p class="tag">Trained Virtual Assistants &amp; Social Media Managers</p>
+    <div class="chips"><span class="chip">🇺🇸 US hours</span><span class="chip">Vetted &amp; reliable</span><span class="chip">From $2.50/hr</span></div>
+
+    <div id="links"></div>
+
+    <div class="foot">© <span id="yr"></span> JMB Virtuals · <a href="https://jmbvirtuals.com">jmbvirtuals.com</a></div>
+  </div>
+
+<script>
+  /* ─────────── EDIT THESE 3 URLs, then re-upload this file ───────────
+     Leave a value as "" to hide that button until you have the link.     */
+  var CONFIG = {
+    website:  "https://jmbvirtuals.com",
+    calendly: "",                          // e.g. "https://calendly.com/jmbvirtuals/discovery"
+    whatsapp: "",                          // e.g. "https://wa.me/639XXXXXXXXX"  (your number, no + or spaces)
+    apply:    ""                           // e.g. "https://jmbvirtuals.com/careers"  or a Google Form link
+  };
+
+  var LINKS = [
+    { key:'website',  primary:true,  ic:'🌐', label:'Visit our website',        sub:'Services, pricing & how it works' },
+    { key:'calendly', primary:false, ic:'📅', label:'Book a free discovery call', sub:'15 minutes · no obligation',
+      fallback:'https://jmbvirtuals.com' },
+    { key:'whatsapp', primary:false, ic:'💬', label:'Message us',                sub:'WhatsApp / DM — quick reply',
+      fallback:'https://instagram.com/jmbvirtuals' },
+    { key:'apply',    primary:false, ic:'🧑‍💻', label:'Apply as a VA',            sub:"We're hiring trained VAs & SMMs",
+      fallback:'https://jmbvirtuals.com' }
+  ];
+
+  var box = document.getElementById('links');
+  LINKS.forEach(function(l){
+    var url = (CONFIG[l.key] || '').trim() || l.fallback;
+    if(!url) return;                                  // no url + no fallback → skip
+    var a = document.createElement('a');
+    a.href = url; a.className = 'btn' + (l.primary ? ' primary' : '');
+    if(/^https?:/.test(url) && url.indexOf('jmbvirtuals.com')<0) { a.target='_blank'; a.rel='noopener'; }
+    a.innerHTML = '<span class="ic">'+l.ic+'</span><span class="lbl">'+l.label+'<span class="sub">'+l.sub+'</span></span>';
+    box.appendChild(a);
+  });
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
