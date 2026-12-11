@@ -34,7 +34,8 @@
     if(RM){ endIntro(); return; }
     var W,H,S,cx,cy, parts=[], t0=null, DUR=1650;
     W=ic.width=innerWidth*devicePixelRatio; H=ic.height=innerHeight*devicePixelRatio; S=Math.min(W,H)*0.42/256; cx=W/2; cy=H/2;
-    for(var i=0;i<PTS.length;i++){ var p=PTS[i]; var a=Math.random()*Math.PI*2, r=Math.max(W,H)*(0.55+Math.random()*0.35);
+    var STEP = innerWidth < 700 ? 2 : 1;
+    for(var i=0;i<PTS.length;i+=STEP){ var p=PTS[i]; var a=Math.random()*Math.PI*2, r=Math.max(W,H)*(0.55+Math.random()*0.35);
       parts.push({tx:cx+p.x*S, ty:cy+p.y*S, sx:cx+Math.cos(a)*r, sy:cy+Math.sin(a)*r, d:Math.random()*320, dur:520+Math.random()*260, tag:p.tag, c:p.c, sz:(1.0+Math.random()*1.7)*devicePixelRatio, spin:(Math.random()-.5)*2.2}); }
     function ease(t){ return 1-Math.pow(1-t,3); }
     function frame(ts){
@@ -63,7 +64,7 @@
     var c=$('#living'); if(!c) return;
     var x=c.getContext('2d'), hero=$('.hero'), W,H,DPR=Math.min(2,devicePixelRatio||1);
     var mx=0.5,my=0.5, rx=0,ry=0, trx=0,try_=0, hasMouse=false, pm={x:-9999,y:-9999};
-    var P = PTS.map(function(p){ return {x:p.x,y:p.y,z:p.z,ox:0,oy:0,tag:p.tag,c:p.c}; });
+    var LIGHT = innerWidth < 900; var P = PTS.filter(function(p,i){ return !LIGHT || i%2===0; }).map(function(p){ return {x:p.x,y:p.y,z:p.z,ox:0,oy:0,tag:p.tag,c:p.c}; });
     function size(){ var r=hero.getBoundingClientRect(); W=c.width=r.width*DPR; H=c.height=r.height*DPR; }
     size(); addEventListener('resize', size);
     hero.addEventListener('pointermove', function(e){ var r=hero.getBoundingClientRect(); mx=(e.clientX-r.left)/r.width; my=(e.clientY-r.top)/r.height; pm.x=(e.clientX-r.left)*DPR; pm.y=(e.clientY-r.top)*DPR; hasMouse=true; });
@@ -73,7 +74,7 @@
     function draw(){
       if(!visible && !RM){ requestAnimationFrame(draw); return; }
       t+=0.016; x.clearRect(0,0,W,H);
-      var wide = W/DPR > 900; var cx = wide ? W*(W/DPR>1700?0.72:0.69) : W*0.5, cy = wide ? H*0.50 : H*0.22; var S = (wide ? H*0.62 : Math.min(W,H)*0.36)/512; var dim = wide ? 1 : 0.42;
+      var wide = W/DPR > 900; var cx = wide ? W*(W/DPR>1700?0.72:0.69) : W*0.5, cy = wide ? H*0.50 : 122*DPR; var S = (wide ? H*0.62 : 196*DPR)/512; var dim = wide ? 1 : 0.95;
       trx = (hasMouse ? (my-0.5)*0.5 : Math.sin(t*0.5)*0.1) ; try_ = (hasMouse ? (mx-0.5)*0.7 : Math.sin(t*0.37)*0.22);
       rx += (trx-rx)*0.06; ry += (try_-ry)*0.06;
       var cX=Math.cos(rx), sX=Math.sin(rx), cY=Math.cos(ry), sY=Math.sin(ry), f=1500, bob=Math.sin(t*0.9)*6*S;
