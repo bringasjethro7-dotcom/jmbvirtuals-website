@@ -3,14 +3,14 @@ window.JMB_TEAM = {
   left: [
     {id:"JMB003", name:"Ma Paulyn Aninao",      role:"Senior social media specialist", src:"assets/img/team/JMB003.jpg"},
     {id:"JMB004", name:"Mark John Bautista",    role:"Virtual assistant",              src:"assets/img/team/JMB004.jpg?v=2"},
-    {id:"JMB011", name:"Alieza Dela Cruz",      role:"Virtual assistant",              src:"assets/img/team/JMB011.jpg"},
+    {id:"JMB011", name:"Alieza Dela Cruz",      role:"Virtual assistant",              src:"assets/img/team/JMB011.jpg?v=3"},
     {id:"JMB012", name:"Kiana Mae Dumanlang",   role:"Virtual assistant",              src:"assets/img/team/JMB012.jpg"},
     {id:"JMB016", name:"Sherra Mae Laurenciano",role:"Virtual assistant",              src:"assets/img/team/JMB016.jpg"},
     {id:"JMB017", name:"Felilou Joy Ocampo",    role:"Virtual assistant",              src:"assets/img/team/JMB017.jpg"},
     {id:"JMB018", name:"Querin Rick Ocampo",    role:"Virtual assistant",              src:"assets/img/team/JMB018.jpg"},
     {id:"JMB028", name:"Joana Mae Cruz",        role:"Virtual assistant",              src:"assets/img/team/JMB028.jpg"},
     {id:"JMB035", name:"Jamilla Era",           role:"Virtual assistant",              src:"assets/img/team/JMB035.jpg?v=2"},
-    {id:"JMB007", name:"Luke Isaac Carpio",     role:"Virtual assistant",              src:"assets/img/team/JMB007.jpg?v=2"}
+    {id:"JMB007", name:"Luke Isaac Carpio",     role:"Virtual assistant",              src:"assets/img/team/JMB007.jpg?v=3"}
   ],
   right: [
     {id:"JMB042", name:"Julio Sebastian Domingo",role:"Executive assistant to the founder", src:"assets/img/team/JMB042.jpg"},
