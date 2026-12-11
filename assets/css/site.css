@@ -439,3 +439,13 @@ html.ready .phero .w:nth-child(2) span{transition-delay:.06s}html.ready .phero .
 .card:hover .a9-n.n2{transform:scale(1.12)}
 @keyframes artAnts{to{stroke-dashoffset:-24}}
 @media (prefers-reduced-motion:reduce){.a2-tiles rect,.a7-cal .bk,.a7-line,.a7-end,.a7-n{opacity:1;stroke-dashoffset:0}}
+
+/* team page: about block */
+.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.about-copy p{margin:0 0 18px;color:var(--ash);font-size:clamp(16px,1.2vw,18px);line-height:1.6;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.facts div{padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--coal)}
+.facts b{display:block;font-family:var(--display);font-size:18px;color:var(--flare)}
+.facts span{font-size:13px;color:var(--ash);display:block;margin-top:4px}
+@media (max-width:900px){.about{grid-template-columns:1fr;gap:24px}}
+@media (max-width:480px){.facts{grid-template-columns:1fr}}
