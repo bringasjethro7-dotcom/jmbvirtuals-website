@@ -391,3 +391,51 @@ html.ready .phero .w:nth-child(2) span{transition-delay:.06s}html.ready .phero .
 .band{background:var(--smoke);border-block:1px solid var(--line)}
 
 .day .h.now{outline:2px solid #FFF3EA;outline-offset:1px}
+
+/* ═══ service card illustrations ═══ */
+.card .art{position:relative;margin:-14px -14px 14px;height:150px;border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 50% 110%,rgba(242,106,27,.16),transparent 60%),linear-gradient(180deg,rgba(255,178,122,.05),rgba(255,178,122,0))}
+.card.hot .art{background:radial-gradient(120% 90% at 50% 110%,rgba(255,255,255,.14),transparent 60%)}
+.card .art svg{width:100%;height:100%;display:block}
+.art-svg [class]{transform-box:fill-box;transform-origin:center;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s,fill .4s}
+/* 01 social */
+.card:hover .a1-front{transform:translateY(-6px)}
+.card:hover .a1-mid{transform:rotate(1deg) translateY(-2px)}
+.card:hover .a1-heart{animation:artPop .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes artPop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.18);opacity:1}100%{transform:scale(1)}}
+/* 02 scale */
+.a2-tiles rect{opacity:.22;transition:opacity .35s,fill .35s;transition-delay:calc(var(--i)*35ms)}
+.a2-tiles rect.on{opacity:.6}
+.card:hover .a2-tiles rect{opacity:1}
+.card:hover .a2-tiles rect:nth-child(3n){fill:#F26A1B}
+/* 03 video */
+.card:hover .a3-head{transform:translateX(118px);transition:transform 2.2s linear}
+/* 04 community */
+.a4-b{transform-origin:left center}
+.card:hover .a4-b{animation:artIn .55s cubic-bezier(.2,.8,.2,1) both}
+.card:hover .a4-b.b2{animation-delay:.18s;transform-origin:right center}.card:hover .a4-b.b3{animation-delay:.36s}
+.card:hover .a4-up{animation:artPop .6s .5s both}
+@keyframes artIn{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+/* 05 inbox */
+.a5-r .pt{transition:opacity .35s}
+.card:hover .a5-r .p{fill:rgba(74,222,128,.22)}
+.card:hover .a5-r .pt0{opacity:0}.card:hover .a5-r .pt1{opacity:1}
+.card:hover .a5-r.r2 .p,.card:hover .a5-r.r2 .pt{transition-delay:.25s}.card:hover .a5-r.r3 .p,.card:hover .a5-r.r3 .pt{transition-delay:.5s}
+/* 06 e-commerce */
+.card:hover .a6-dot{transform:translateX(80px);transition:transform 1.6s cubic-bezier(.4,0,.2,1)}
+/* 07 lead gen */
+.a7-cal .bk{opacity:.35;transition:opacity .3s;transition-delay:calc(var(--i)*90ms)}
+.card:hover .a7-cal .bk{opacity:1}
+.a7-line{stroke-dasharray:140;stroke-dashoffset:140;transition:stroke-dashoffset 1.2s ease .2s}
+.a7-end,.a7-n{opacity:0;transition:opacity .4s 1.2s}
+.card:hover .a7-line{stroke-dashoffset:0}
+.card:hover .a7-end,.card:hover .a7-n{opacity:1}
+/* 08 creative */
+.card:hover .a8-l.l1{transform:translate(-16px,-6px) rotate(-5deg)}
+.card:hover .a8-l.l3{transform:translate(14px,6px) rotate(4deg)}
+.card:hover .a8-sw{transform:translateX(10px)}
+/* 09 automations */
+.a9-links .lk{stroke-dasharray:5 7;animation:artAnts 1.1s linear infinite;animation-play-state:paused}
+.card:hover .a9-links .lk{animation-play-state:running}
+.card:hover .a9-n.n2{transform:scale(1.12)}
+@keyframes artAnts{to{stroke-dashoffset:-24}}
+@media (prefers-reduced-motion:reduce){.a2-tiles rect,.a7-cal .bk,.a7-line,.a7-end,.a7-n{opacity:1;stroke-dashoffset:0}}
