@@ -489,3 +489,6 @@ html.ready .phero .w:nth-child(2) span{transition-delay:.06s}html.ready .phero .
   .form input,.form select,.form textarea{font-size:16px}
 }
 @media (max-width:900px){.strip .t.s figcaption{display:none}}
+
+/* facts block: words instead of count-ups */
+.nums b{font-size:clamp(24px,2.6vw,36px);letter-spacing:-.01em;line-height:1.1;margin-bottom:8px}
