@@ -111,7 +111,7 @@
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:0.12});
   $$('.rv').forEach(function(el){ io.observe(el); });
   var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; var b=e.target, n=+b.getAttribute('data-n'), s=b.getAttribute('data-s')||'', t0=performance.now(); (function f(now){ var k=Math.min(1,(now-t0)/1400); k=1-Math.pow(1-k,3); b.textContent=Math.round(n*k)+s; if(k<1) requestAnimationFrame(f); })(t0); io2.unobserve(b); }); },{threshold:0.5});
-  $$('.nums b').forEach(function(b){ io2.observe(b); });
+  $$('.nums b[data-n]').forEach(function(b){ io2.observe(b); });
   var steps=$$('.step'), fill=$('#fill'), stepsBox=$('#steps'), prog=$('#prog'), fw=$('#fillword');
   function onScroll(){
     var sc=scrollY, max=Math.max(1,document.documentElement.scrollHeight-innerHeight); if(prog) prog.style.width=(sc/max*100)+'%';
